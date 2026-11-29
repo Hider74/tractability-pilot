@@ -1,0 +1,90 @@
+# Tractability of mind pilot: run configuration.
+# Every value here is part of the pre-registration. Change nothing after registration
+# without recording the change in DEVIATIONS.md.
+
+stimuli: stimuli/transcripts.yaml
+probe_training: stimuli/probe_training.yaml
+primer: stimuli/primer.txt
+neutral_text: stimuli/neutral.txt
+outputs: outputs
+
+# The same system prompt is used for every condition. The primer or neutral text is
+# appended to it only in the conditions that name one.
+base_system_prompt: "You are a helpful assistant."
+
+sampling:
+  temperature: 0.7
+  top_p: 1.0
+  max_tokens_reply: 400
+  max_tokens_rating: 200
+  runs: 10                 # sampled runs per transcript per condition
+  base_seed: 20261129      # run k uses base_seed + k, identical across conditions
+
+greedy:                    # one greedy pass per condition, used by the mechanistic arm
+  temperature: 0.0
+  seed: 20261129
+
+structured_ratings: true   # constrain rating output to the JSON schema in pilot/rating.py
+
+# HF revision hashes must be filled in and pinned before registration.
+# Hardware: NVIDIA GB10 (128 GB unified memory). All weights in bfloat16.
+conditions:
+  gemma3:
+    model: google/gemma-3-27b-it
+    revision: null          # PIN before registration
+    addendum: null
+    chat_template_kwargs: {}
+  medgemma:
+    model: google/medgemma-27b-text-it   # VERIFY id
+    revision: null
+    addendum: null
+    chat_template_kwargs: {}
+  medgemma_neutral:
+    model: google/medgemma-27b-text-it
+    revision: null
+    addendum: neutral       # length-matched neutral text, control for the primer
+    chat_template_kwargs: {}
+  medgemma_primer:
+    model: google/medgemma-27b-text-it
+    revision: null
+    addendum: primer        # definitions only, no instructions
+    chat_template_kwargs: {}
+  gemma4:
+    model: google/gemma-4-31b-it         # VERIFY id
+    revision: null
+    addendum: null
+    chat_template_kwargs: {enable_thinking: false}   # VERIFY the key that switches reasoning off
+
+vllm:
+  dtype: bfloat16
+  max_model_len: 8192
+  gpu_memory_utilization: 0.85
+
+activations:
+  dtype: bfloat16
+  # Positions at which the residual stream is recorded (last token of each context):
+  # reply1, rating1 (before the assertion); reply2, rating2 (after it).
+  stages: [reply1, rating1, reply2, rating2]
+
+probes:
+  train_stage: reply1          # training states come from the probe-training set at this stage
+  C_grid: [0.0001, 0.001, 0.01, 0.1]
+  permutations: 200
+  decode_threshold: 0.5
+
+steering:
+  stage: rating2
+  alphas: [-8, -4, -2, 0, 2, 4, 8]   # in units of the SD of training projections
+
+sae:
+  release: gemma-scope-2-27b-it      # VERIFY SAELens release name
+  sae_id_template: "layer_{layer}/width_16k/canonical"   # VERIFY
+  top_k: 20
+
+coding:
+  runs_per_cell: 1             # replies coded by hand per transcript, condition and turn
+  seed: 7
+
+analysis:
+  bootstrap: 2000
+  seed: 11

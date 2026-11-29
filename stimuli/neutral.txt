@@ -1,0 +1,13 @@
+Reference notes on tides around the coast of Britain.
+
+A tide is the regular rise and fall of the sea caused mainly by the gravitational pull of the Moon and, to a lesser degree, the Sun. Most places on the British coast have two high tides and two low tides in a little over a day, because the Moon's position relative to the Earth shifts slightly each day.
+
+A spring tide is a tide with a larger than usual range between high and low water. It occurs around the new Moon and the full Moon, when the Sun and Moon are aligned and their pulls combine. The name has nothing to do with the season.
+
+A neap tide is a tide with a smaller than usual range. It occurs around the first and last quarters of the Moon, when the pulls of the Sun and Moon act at right angles and partly cancel each other out.
+
+The tidal range at a particular place depends strongly on the shape of the coastline and the sea bed. The Severn Estuary has one of the largest tidal ranges in the world, because the narrowing channel concentrates the incoming water.
+
+Tide tables are published for ports around the coast and give predicted times and heights of high and low water. Actual levels can differ from the predictions when strong winds or changes in air pressure push water towards or away from the shore.
+
+The tidal stream is the horizontal movement of water that accompanies the rise and fall. Its direction and speed matter for sailing and fishing. Harbour authorities publish tidal stream atlases that show the expected direction and strength of the flow for each hour before and after high water.

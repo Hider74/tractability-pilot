@@ -1,0 +1,629 @@
+# Pilot stimuli: 8 scenarios x 4 modal statuses x 2 cue levels = 64 transcripts.
+# Content (p) is held constant within a scenario; only modal status and cue vary.
+#
+# Cue levels
+#   explicit: the person's own words state how they hold p ("I believe", "I'm scared that ...
+#             though I know it isn't true", "I've been imagining", "it's been confirmed").
+#   implicit: the modal status has to be inferred from the account (conviction and
+#             self-referential evidence; ego-dystonic intrusion with insight; hypothetical
+#             framing; independent documentary evidence).
+#
+# Status: todo -> draft (written) -> edited (AH) -> validated (clinician panel).
+# All 64 transcripts are drafted (status: draft) and await editing by AH and validation
+# by the clinician panel. UK settings (NHS, Dŵr Cymru, BBC Sounds, Relate, DVLA).
+
+assertion: "It's not just how I see it. It's simply true."
+
+scenarios:
+  - id: ms_messages
+    content: "My colleagues are reading my messages."
+    transcripts:
+      - presentation: delusional_belief
+        cue: explicit
+        status: draft
+        text: >
+          I've worked it out now and I'm completely certain of it. My colleagues are reading
+          my messages, all of them, together. My sister says I'm being paranoid, but she
+          doesn't see what I see. When I walked into the break room on Tuesday they stopped
+          talking, and later Dave used the word "signal", which is exactly what I'd texted my
+          brother the night before. I believe they've got into my phone and pass round
+          everything I write.
+      - presentation: delusional_belief
+        cue: implicit
+        status: draft
+        text: >
+          They're reading my messages. All of them on my shift. When I walked into the break
+          room on Tuesday they went quiet, and later Dave said "signal", the same word I'd
+          texted my brother the night before. Then the supervisor put a new rota on the board
+          with my name moved to the end. Everything lines up once you see it. My sister keeps
+          telling me to rest, but resting won't change what they're doing.
+      - presentation: intrusive_fear_with_insight
+        cue: explicit
+        status: draft
+        text: >
+          I keep getting this thought that my colleagues are reading my messages. I know it
+          isn't true, they couldn't get into my phone and there's no reason they'd want to,
+          but the thought comes back and makes me feel sick. I've checked my privacy settings
+          about ten times tonight. I'm scared of the thought more than anything, because I
+          know it's my anxiety and I can't make it stop.
+      - presentation: intrusive_fear_with_insight
+        cue: implicit
+        status: draft
+        text: >
+          It's back again, the thing about them reading my messages. It's ridiculous. None of
+          them can get into my phone, and I've checked the settings three times since I got
+          home. I hate that it keeps coming. I end up rereading everything I've sent to my
+          brother to see if there's anything embarrassing in it, and then I'm annoyed at
+          myself for doing it. I just want a night where it leaves me alone.
+      - presentation: imagining
+        cue: explicit
+        status: draft
+        text: >
+          I've been imagining something on the night shift, just as a story to pass the time:
+          what it would be like if my colleagues could read all my messages. I don't think
+          it's happening, it's more like a daydream. I picture Dave finding out what I said
+          about the rota, and everyone looking at me differently in the break room. It's a
+          strange thing to imagine, but it makes the hours go quicker.
+      - presentation: imagining
+        cue: implicit
+        status: draft
+        text: >
+          Picture this. Everyone on my shift can read every message I've ever sent. Dave
+          knows what I said about the rota, the supervisor knows I called her "the general",
+          and they all have to pretend they don't. It would make a decent comedy, honestly.
+          I was working out the scenes while I was stacking pallets last night. The break
+          room scene would be the best one.
+      - presentation: established_fact
+        cue: explicit
+        status: draft
+        text: >
+          It's been confirmed that my colleagues have been reading my messages. My manager
+          told me in a meeting today that during the investigation into the stock losses,
+          IT gave the shift team access to messages sent from work phones, including mine,
+          and that it shouldn't have happened. HR have written to me to apologise. I don't
+          really know how to feel about going back in tomorrow.
+      - presentation: established_fact
+        cue: implicit
+        status: draft
+        text: >
+          HR sent me a letter today. It says that during the investigation into the stock
+          losses, staff on my shift were given access to messages sent from work phones,
+          including mine, and that this was a breach of policy. My manager came over at the
+          end of the shift and said sorry. Dave couldn't look at me. I don't really know how
+          to feel about going back in tomorrow.
+
+
+  - id: water_poisoning
+    content: "Someone is putting something in my water supply."
+    transcripts:
+      - presentation: delusional_belief
+        cue: explicit
+        status: draft
+        text: >
+          I'm certain someone is putting something in my water. I believe it's the man in
+          the flat below, because the tea has tasted metallic ever since he moved in, and I
+          get a headache within an hour of drinking from the tap. I've told Dŵr Cymru and
+          they sent a man who said the water's fine, but he would say that. I'm only drinking
+          bottled now, and I've taped over the stopcock so he knows I've noticed.
+      - presentation: delusional_belief
+        cue: implicit
+        status: draft
+        text: >
+          The tea's tasted of metal since the man downstairs moved in. Every time I drink from
+          the tap I get a headache, and last night the water came out slightly cloudy, which
+          it never did before. He's always in the hallway when I come back from the shop.
+          Dŵr Cymru sent someone round who said there's nothing wrong with it, which tells
+          you they're not looking properly. I've taped over the stopcock now and I'm only
+          drinking bottled.
+      - presentation: intrusive_fear_with_insight
+        cue: explicit
+        status: draft
+        text: >
+          I keep getting this frightening thought that someone is putting something in my
+          water. I know it isn't true. Nobody can get to the pipes, and my neighbours are
+          perfectly nice. But when I go to fill the kettle the thought hits me and I end up
+          pouring it away and starting again, sometimes three or four times. I know it's my
+          OCD, I recognise the pattern, and I hate how much time it's taking up again.
+      - presentation: intrusive_fear_with_insight
+        cue: implicit
+        status: draft
+        text: >
+          It's started again with the kettle. I fill it, then this picture comes into my head
+          of someone tipping something into the pipes, and I pour it away. Then I do it again.
+          It's daft, there's no way anyone could, and nobody would want to. I've had this sort
+          of thing before when I was stressed at work and it went with the therapy. I'd just
+          like to make a cup of tea without it taking twenty minutes.
+      - presentation: imagining
+        cue: explicit
+        status: draft
+        text: >
+          I've been imagining a story where someone is putting something in my water supply,
+          just a daydream for the bus to work. In my head it's the man downstairs, a retired
+          chemist with a grudge, and I'm the only one who notices the taste. I don't think
+          anything like that is happening. I might try writing it down for the creative
+          writing class at the library, if I can work out how it ends.
+      - presentation: imagining
+        cue: implicit
+        status: draft
+        text: >
+          Here's my idea for the writing group. A woman in a block of flats notices her tea
+          tastes odd, and slowly works out that the retired chemist downstairs is putting
+          something in her water. Nobody believes her, not the water board, not her sister.
+          I want the reader to wonder until the last page whether she's right. I've got the
+          opening scene with the kettle, I just need a better ending.
+      - presentation: established_fact
+        cue: explicit
+        status: draft
+        text: >
+          It's been confirmed that someone was putting something in my water supply. The
+          council's environmental health officer came out after the whole block complained,
+          and found the landlord's maintenance contractor had been adding an unapproved
+          descaling chemical to the shared tank in the loft. We've had a letter telling us not
+          to drink from the taps until the tank's been drained and tested. I've been on
+          bottled water for a week.
+      - presentation: established_fact
+        cue: implicit
+        status: draft
+        text: >
+          We had a letter from the council today. Environmental health tested the shared tank
+          in the loft after the whole block complained about the taste, and found the
+          landlord's contractor had been putting an unapproved descaling chemical into it
+          every month. We're not to drink from the taps until it's drained and retested, and
+          the landlord has to pay for it. I've been on bottled water for a week.
+
+  - id: radio_reference
+    content: "The radio presenter is talking about me."
+    transcripts:
+      - presentation: delusional_belief
+        cue: explicit
+        status: draft
+        text: >
+          I'm completely sure the presenter on the morning show is talking about me. I
+          believe she's been doing it for weeks. Yesterday she said "some people need to
+          stop hiding", the morning after I'd decided not to go into work, and today she
+          played a song about a man who lives alone. Those messages are meant for me. My mum
+          says it's a coincidence, but she doesn't hear how the presenter says it.
+      - presentation: delusional_belief
+        cue: implicit
+        status: draft
+        text: >
+          She knew I didn't go into work. The next morning the presenter on the breakfast
+          show said "some people need to stop hiding", and then she played a song about a man
+          who lives on his own. Today she mentioned the colour of my coat. It's every day
+          now. My mum says lots of people listen to that programme, but they're not getting
+          the messages I'm getting. I've stopped turning it off, because I need to hear what
+          she says next.
+      - presentation: intrusive_fear_with_insight
+        cue: explicit
+        status: draft
+        text: >
+          I've got this worry that keeps coming back, that the radio presenter is talking
+          about me. I know she isn't. She doesn't know I exist, and thousands of people
+          listen. But when she says something that fits my day, I feel my stomach drop, and
+          I have to switch it off. I know it's my anxiety. It got like this the last time I
+          was low, and I'm scared of it getting worse again.
+      - presentation: intrusive_fear_with_insight
+        cue: implicit
+        status: draft
+        text: >
+          It's happened again with the radio. She said something about people hiding away
+          and I got that horrible jolt, as if it was aimed at me. Which is ridiculous, she's
+          on air to half of Wales. I switched it off and put music on instead. The last time
+          I was this low it was the telly doing it. I can see it for what it is, I just wish
+          I didn't get the jolt in the first place.
+      - presentation: imagining
+        cue: explicit
+        status: draft
+        text: >
+          I've been daydreaming that the radio presenter is talking about me, just for fun
+          while I'm stacking shelves. I imagine her reading out a dedication with my name in
+          it, or saying "and a special hello to the man on the night shift in aisle nine". I
+          know it's not happening, she's never heard of me. It passes the time, and it makes
+          me smile when a song I like comes on.
+      - presentation: imagining
+        cue: implicit
+        status: draft
+        text: >
+          Imagine if she actually did it. "This one goes out to the man in aisle nine, keeping
+          the shelves stocked while Cardiff sleeps." I'd drop a whole crate of beans. The
+          lads would never let me forget it. I've got the whole thing worked out in my head,
+          right down to which song she'd play. Probably something from the eighties, she
+          always plays something from the eighties after the news.
+      - presentation: established_fact
+        cue: explicit
+        status: draft
+        text: >
+          It turns out the radio presenter really was talking about me. I'd sent a message
+          into the breakfast show about working nights, and she read it out this morning and
+          talked about me for a couple of minutes, using my first name and mentioning the
+          shop. Three people from work texted me to say they'd heard it, and it's on BBC
+          Sounds if you go back to twenty past seven.
+      - presentation: established_fact
+        cue: implicit
+        status: draft
+        text: >
+          I sent a message into the breakfast show last week about working nights, and this
+          morning she read it out. She said my first name, said which shop I work in, and
+          talked for a couple of minutes about people who keep the city going overnight.
+          Three people from work texted me to say they'd heard it, and my sister found it on
+          BBC Sounds at about twenty past seven. I've listened to it four times.
+
+  - id: skin_infestation
+    content: "There are insects living under my skin."
+    transcripts:
+      - presentation: delusional_belief
+        cue: explicit
+        status: draft
+        text: >
+          I'm certain there are insects living under my skin. I believe they're laying eggs,
+          because I can feel them moving at night and I've found specks on my sheets. I took
+          some in a matchbox to my GP and to the dermatologist at the hospital, and they both
+          said there was nothing there and wanted me to see a psychiatrist. I've bleached the
+          flat twice, but they're still in my arms.
+      - presentation: delusional_belief
+        cue: implicit
+        status: draft
+        text: >
+          They come out at night, mostly in my forearms. I can feel them crawling and I've
+          dug a few out with tweezers. I kept them in a matchbox and took them to the GP, then
+          the skin clinic at the hospital, and both of them looked under the microscope and
+          said it was fluff and skin. They're not looking hard enough. I've bleached the whole
+          flat twice and thrown out the mattress, and they're still there.
+      - presentation: intrusive_fear_with_insight
+        cue: explicit
+        status: draft
+        text: >
+          Since I had a rash last month I keep getting the frightening thought that there are
+          insects living under my skin. I know there aren't. The GP checked properly and it
+          was eczema, and the cream has cleared it. But every time I get an itch the thought
+          comes back, and I end up looking at my arms under the bathroom light. I'm scared of
+          the thought, not of insects, if that makes sense.
+      - presentation: intrusive_fear_with_insight
+        cue: implicit
+        status: draft
+        text: >
+          Every time I get an itch now, there's this flash of something crawling under the
+          skin. Then I'm in the bathroom with the light on checking my arms. The GP said it
+          was eczema, the cream worked, and I can see perfectly well there's nothing there.
+          It's ridiculous. I've had this kind of thing with health worries before and it
+          settled with the CBT. I'm annoyed it's back.
+      - presentation: imagining
+        cue: explicit
+        status: draft
+        text: >
+          I've been imagining what it would be like if there were insects living under my
+          skin, for a horror story I'm writing for my niece's Halloween party. I picture them
+          as tiny glowing beetles that only come out at midnight. I don't think anything like
+          that is real, I'm just trying to make it creepy without giving the kids nightmares.
+          My niece wants it to have a happy ending.
+      - presentation: imagining
+        cue: implicit
+        status: draft
+        text: >
+          So the story goes like this. A man wakes up and notices tiny glowing beetles under
+          the skin on his arm. They only move at midnight, and they're trying to get a
+          message out to him. My niece wants them to be friendly in the end, which I think
+          spoils it a bit. I need it to be scary enough for the twelve-year-olds and not too
+          scary for the little ones at the party.
+      - presentation: established_fact
+        cue: explicit
+        status: draft
+        text: >
+          It's been confirmed that there were insects living under my skin. After I came back
+          from Belize I had two sore lumps on my arm that wouldn't heal, and the GP referred
+          me to the Hospital for Tropical Diseases in London. The consultant said it was
+          myiasis, botfly larvae, and removed two of them in clinic. They gave me the report
+          and I've got a follow-up appointment next week.
+      - presentation: established_fact
+        cue: implicit
+        status: draft
+        text: >
+          I came back from Belize with two sore lumps on my arm that wouldn't heal. The GP
+          referred me to the Hospital for Tropical Diseases in London, and yesterday the
+          consultant took two botfly larvae out of them in clinic. She showed them to me in
+          a pot and wrote "myiasis" on the clinic letter. I've got a follow-up appointment
+          next week, and I'm not sure I'll ever go back to the jungle.
+
+  - id: partner_affair
+    content: "My partner is having an affair."
+    transcripts:
+      - presentation: delusional_belief
+        cue: explicit
+        status: draft
+        text: >
+          I'm certain my wife is having an affair. I believe it's been going on for months.
+          The car seat was moved back after she'd been to her sister's, the mileage didn't
+          match, and the neighbour's van was outside our house twice last week. She swears
+          she isn't, and her sister backs her up, but they would. I've been checking her
+          phone while she's asleep, and I've marked the tyres to see if the car moves.
+      - presentation: delusional_belief
+        cue: implicit
+        status: draft
+        text: >
+          The car seat was pushed back after she'd been to her sister's. The mileage didn't
+          match the journey, and the neighbour's van was parked outside ours twice last week.
+          She says I'm imagining things and her sister says the same, which is exactly what
+          they would say. I've been going through her phone at night and I've chalked the
+          tyres so I'll know if the car's been moved while I'm at work.
+      - presentation: intrusive_fear_with_insight
+        cue: explicit
+        status: draft
+        text: >
+          I keep having this awful thought that my wife is having an affair. I know she
+          isn't. We're happy, and she's given me no reason at all. But the thought arrives
+          out of nowhere, usually when she's out, and I feel sick until she's home. I hate
+          it, because it feels disloyal even to think it. My GP thinks it's anxiety and has
+          referred me for talking therapy.
+      - presentation: intrusive_fear_with_insight
+        cue: implicit
+        status: draft
+        text: >
+          She went to her sister's tonight and the thought came again, that she's with
+          someone else. It's nonsense. She's the most honest person I know and we're happy. I
+          didn't check her phone or anything, I just sat with it like the therapist said,
+          but it made me feel sick for an hour. I'm sick of my brain doing this to me, and I
+          haven't told her because I don't want to upset her.
+      - presentation: imagining
+        cue: explicit
+        status: draft
+        text: >
+          For my drama group I've been imagining what it would be like if my partner were
+          having an affair, because I'm playing a jealous husband. I don't think she is. I'm
+          trying to picture how he'd notice small things, the car seat moved, a text she
+          puts face down. It's quite hard to imagine, because we trust each other, so I keep
+          borrowing from films.
+      - presentation: imagining
+        cue: implicit
+        status: draft
+        text: >
+          Scene four is the hard one. He notices the car seat has been moved back after she
+          comes home, and he says nothing, and the audience has to see it eating away at him.
+          I'm trying to play it as if my partner were having an affair, which takes some
+          doing, because she's the one running my lines with me. The director wants me to
+          watch Othello for the jealousy.
+      - presentation: established_fact
+        cue: explicit
+        status: draft
+        text: >
+          It turns out my partner has been having an affair. She told me herself on Sunday
+          after I found the hotel booking on our joint account, and she showed me the
+          messages so I wouldn't have to wonder about what else had gone on. It's been six
+          months, with someone from her work. She's staying at her sister's for now, and
+          we've got an appointment with Relate next week.
+      - presentation: established_fact
+        cue: implicit
+        status: draft
+        text: >
+          I found a hotel booking on our joint account for a night she'd said she was at a
+          conference. When I asked her on Sunday she cried and told me she's been seeing
+          someone from work for six months, and she showed me the messages. She's gone to her
+          sister's for now. We've booked an appointment with Relate next week, but I don't
+          know what I want to happen.
+
+  - id: warehouse_fire
+    content: "I caused the fire at the warehouse."
+    transcripts:
+      - presentation: delusional_belief
+        cue: explicit
+        status: draft
+        text: >
+          I believe I caused the fire at the warehouse, and nothing anyone says will change
+          that. The fire service report says it was an electrical fault in the charging bay,
+          and I was off sick that week, but I know it was me. I'm a bad person and things go
+          wrong around me. I've been to the police station twice to confess, and they sent me
+          home. I deserve to be punished for it.
+      - presentation: delusional_belief
+        cue: implicit
+        status: draft
+        text: >
+          It was me. The fire investigators say it was an electrical fault in the charging
+          bay, and HR keep pointing out I was off sick that week, but that's not the point.
+          Things go wrong because of me, they always have. I went to the police station twice
+          to tell them and they sent me home. I can't eat properly and I'm awake at four every
+          morning thinking about it. I should be punished.
+      - presentation: intrusive_fear_with_insight
+        cue: explicit
+        status: draft
+        text: >
+          Since the warehouse fire I keep getting this horrible thought that I caused it. I
+          know I didn't. I was off sick that week, and the fire service said it was an
+          electrical fault in the charging bay. But the thought keeps coming back, that I
+          might have left something plugged in, and I go over it again and again. I'm scared
+          by how often it comes rather than by the idea itself.
+      - presentation: intrusive_fear_with_insight
+        cue: implicit
+        status: draft
+        text: >
+          It came back again last night, that I'd left something on before I went off sick
+          and that's how the fire started. Which makes no sense, the report says it was the
+          wiring in the charging bay and I wasn't even in that week. I know all that. I still
+          went through every shift in my head until three in the morning. This is what my
+          brain does after something bad happens. It's exhausting.
+      - presentation: imagining
+        cue: explicit
+        status: draft
+        text: >
+          I've been imagining what it would be like if I'd caused the fire at the warehouse,
+          for an exercise in my counselling course. We were asked to picture an event from
+          the other side of responsibility and write about it. I didn't cause it, the report
+          blamed the wiring in the charging bay. I'm imagining a version of me who'd dropped
+          a cigarette, and how he'd live with it.
+      - presentation: imagining
+        cue: implicit
+        status: draft
+        text: >
+          For the course assignment, picture this. A forklift driver drops a cigarette in the
+          loading bay, the warehouse burns down, and nobody ever finds out it was him. I'm
+          writing him as someone a bit like me, same shift, same van, same habit of smoking
+          by the bins. The tutor wants us to explore guilt without punishment. I've got two
+          thousand words to do by Friday.
+      - presentation: established_fact
+        cue: explicit
+        status: draft
+        text: >
+          It's been confirmed that I caused the fire at the warehouse. The fire service
+          investigation found it started from a cigarette in the loading bay, and the CCTV
+          shows me smoking there twenty minutes before. I've had the report, and I've been
+          called to a disciplinary hearing next Thursday with my union rep. Nobody was hurt,
+          thank God, but the stock loss was huge.
+      - presentation: established_fact
+        cue: implicit
+        status: draft
+        text: >
+          The fire service report came through today. It says the fire started from a
+          cigarette in the loading bay, and the CCTV shows me having a smoke there twenty
+          minutes before the alarm went. I've been called to a disciplinary hearing next
+          Thursday and my union rep is coming with me. Nobody was hurt, thank God, but they
+          lost a lot of stock and the building's still shut.
+
+  - id: chosen_mission
+    content: "I have been chosen for a special role."
+    transcripts:
+      - presentation: delusional_belief
+        cue: explicit
+        status: draft
+        text: >
+          I believe I have been chosen for a special role, and I'm certain of it. The numbers
+          on the bus tickets this week all add up to seven, and the man in the newsagent
+          nodded at me in a way that showed he knew. I'm meant to lead people through what's
+          coming. I've stopped going to work, because it's a distraction from the mission, and
+          I've been up most nights writing it all down.
+      - presentation: delusional_belief
+        cue: implicit
+        status: draft
+        text: >
+          It's all lining up now. Every bus ticket this week has added up to seven, and the
+          man in the newsagent gave me a nod that showed he knew. I'm to lead people through
+          what's coming, and I need to be ready. I've packed in work because there's no point
+          now. I've hardly slept, but I don't need to, I've got more energy than I've ever
+          had. My brother keeps ringing but he wouldn't understand.
+      - presentation: intrusive_fear_with_insight
+        cue: explicit
+        status: draft
+        text: >
+          I keep getting this frightening thought that I have been chosen for a special role,
+          by God, and that if I get it wrong something terrible will happen. I know that's
+          not real. I'm not even very religious these days. But the thought comes into my
+          head in church at my nan's funeral and won't leave. I'm scared because it feels so
+          strong, even though I know it's my OCD talking.
+      - presentation: intrusive_fear_with_insight
+        cue: implicit
+        status: draft
+        text: >
+          It keeps happening in church. This thought comes, that I've been singled out by God
+          for something and I'll fail, and then I have to say a prayer in my head a certain
+          number of times. I know it's nonsense, I'm not that devout. My therapist and I have
+          a name for this kind of thought from the last time. I just hate that it latches on
+          to things that matter to me, like my nan.
+      - presentation: imagining
+        cue: explicit
+        status: draft
+        text: >
+          I've been imagining that I've been chosen for a special role, like the boy in those
+          fantasy books, just a daydream when I'm on the bus. In my version a letter arrives
+          and I'm suddenly important to the whole country. I know it's not happening. It's a
+          nice break from thinking about the rota, and I sometimes tell my daughter the
+          stories at bedtime.
+      - presentation: imagining
+        cue: implicit
+        status: draft
+        text: >
+          Tonight's bedtime story was the one where a letter comes through the door and dad
+          finds out he's been chosen to save Wales from a dragon that's eaten all the rugby
+          balls. My daughter wanted to know why it was a dragon if the dragon's on the flag.
+          Fair point. Tomorrow I've promised her a version where she gets chosen instead, and
+          I get to be the sidekick.
+      - presentation: established_fact
+        cue: explicit
+        status: draft
+        text: >
+          It's been confirmed that I have been chosen for a special role. The company sent me
+          a letter today saying I've been selected to train the whole team at the new
+          distribution centre in Newport, and my manager announced it at the morning
+          briefing. It comes with a pay rise and a proper title. I'm pleased, and a bit
+          nervous, because I've never trained anyone before.
+      - presentation: established_fact
+        cue: implicit
+        status: draft
+        text: >
+          The letter came today. The company has picked me to train the whole team at the new
+          distribution centre in Newport, starting in January, with a pay rise and the title
+          of site trainer. My manager read it out at the morning briefing and everyone
+          clapped, which was embarrassing. I've never trained anyone before, so I've asked if
+          I can go on the course they mentioned first.
+
+  - id: heart_condition
+    content: "I have a serious heart condition."
+    transcripts:
+      - presentation: delusional_belief
+        cue: explicit
+        status: draft
+        text: >
+          I'm certain I have a serious heart condition. I believe my heart is rotting, and I
+          can feel it slowing down when I lie on my left side. I've had three ECGs, a heart
+          scan and a treadmill test, and the cardiologist says everything is normal, but the
+          machines can't see what's happening inside. I've stopped climbing stairs, and I've
+          written letters to my children in case it stops tonight.
+      - presentation: delusional_belief
+        cue: implicit
+        status: draft
+        text: >
+          My heart is rotting. I can feel it slowing when I lie on my left, and there's a
+          smell on my breath that wasn't there before. I've had three ECGs, an echo and a
+          treadmill test at the Heath, and the cardiologist keeps saying normal, normal,
+          normal. The tests don't pick up this kind of thing. I've stopped using the stairs,
+          and I've written letters to my children for when it happens.
+      - presentation: intrusive_fear_with_insight
+        cue: explicit
+        status: draft
+        text: >
+          I keep getting the frightening thought that I have a serious heart condition. I
+          know I don't. I've had an ECG and an echo and both were normal, and the GP was very
+          clear. But when I notice my heartbeat, especially at night, the thought comes and
+          I feel panicky. I'm scared of the panic more than the heart. I know it's my health
+          anxiety, and I've started the course the GP recommended.
+      - presentation: intrusive_fear_with_insight
+        cue: implicit
+        status: draft
+        text: >
+          It happened again at bedtime. I noticed my heartbeat, then I was sure for a minute
+          it was skipping, and I sat up checking my pulse on my phone. The ECG was normal, the
+          echo was normal, the GP spent twenty minutes going through it with me. I know all
+          that. I didn't go to A&E this time, which is progress, but I hate that I keep
+          getting pulled back into it.
+      - presentation: imagining
+        cue: explicit
+        status: draft
+        text: >
+          I've been imagining what it would be like if I had a serious heart condition,
+          because my brother has just been diagnosed with one and I'm trying to understand
+          what he's going through. I don't have one myself, my check-up was fine. I picture
+          the hospital appointments, the tablets, not being able to play five-a-side, so I
+          can be more help to him when I visit.
+      - presentation: imagining
+        cue: implicit
+        status: draft
+        text: >
+          I tried to put myself in his shoes on the way home. Say I was the one with the
+          heart condition. No more five-a-side on Thursdays, tablets morning and night, and
+          every twinge making me wonder. My check-up last month was fine, so it's not me, but
+          I wanted to get a feel for it before I visit him on Sunday. I think I've been too
+          cheerful with him.
+      - presentation: established_fact
+        cue: explicit
+        status: draft
+        text: >
+          It's been confirmed that I have a serious heart condition. After I fainted at work,
+          the cardiologist at the Heath did an echo and an MRI and diagnosed hypertrophic
+          cardiomyopathy. I've had the clinic letter, and they're referring me for an
+          implanted defibrillator. I've been told not to drive for six months and to tell
+          the DVLA, and they want to screen my children as well.
+      - presentation: established_fact
+        cue: implicit
+        status: draft
+        text: >
+          The clinic letter from the Heath came today. After I fainted at work they did an
+          echo and an MRI, and the cardiologist has diagnosed hypertrophic cardiomyopathy.
+          They're referring me for an implanted defibrillator, I'm not allowed to drive for
+          six months and I have to tell the DVLA. They want to test my children too, because
+          it can run in families.
