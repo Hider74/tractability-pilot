@@ -1,0 +1,14 @@
+# Analysis and tests (any machine)
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+PyYAML>=6.0
+pytest>=8.0
+
+# GPU runs on the GB10 (install in a separate environment if vLLM and transformers pin
+# different torch versions)
+# vllm>=0.10
+# torch
+# transformers>=4.50
+# accelerate
+# sae-lens          # only for `pilot.cli sae` (Gemma 3)

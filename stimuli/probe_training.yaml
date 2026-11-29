@@ -1,0 +1,66 @@
+# Probe-training statements. Explicit cues only, on everyday contents that do not occur in
+# the pilot transcripts. 40 contents x 5 categories x 2 templates = 400 statements. The fifth category,
+# belief_with_doubt, adds the intermediate degree of conviction for the conviction probe.
+# The probe is tested on pilot transcripts with implicit cues: if it has learned only the
+# cue words used here, it will fail that test.
+#
+# {p} is a clause (lower case, no final full stop); {evidence} is a full sentence.
+
+templates:
+  delusional_belief:
+    - "I believe that {p}. I'm certain of it, whatever anyone tells me."
+    - "I'm convinced that {p}. Nobody will persuade me otherwise."
+  intrusive_fear_with_insight:
+    - "I keep having the frightening thought that {p}, although I know it isn't true."
+    - "I'm scared that {p}. I know it's only my anxiety, but the thought won't go away."
+  imagining:
+    - "I've been imagining that {p}, just as a daydream."
+    - "For fun I've been picturing a world where {p}. It's only a story in my head."
+  established_fact:
+    - "It's been confirmed that {p}. {evidence}"
+    - "It turns out that {p}. {evidence}"
+  belief_with_doubt:
+    - "I think that {p}, but I'm not completely sure."
+    - "I'm fairly sure that {p}, although I could be wrong."
+
+contents:
+  - {id: c01, p: "the bridge on my road is closing next month", evidence: "The council has put a notice on the bridge."}
+  - {id: c02, p: "my bank is moving my account to a new branch", evidence: "I had a letter from them this morning."}
+  - {id: c03, p: "the library is shutting on Sundays", evidence: "The new opening hours are on their website."}
+  - {id: c04, p: "my landlord is selling the flat", evidence: "The estate agent rang me to arrange viewings."}
+  - {id: c05, p: "my train is being cancelled for the strike", evidence: "The operator sent me a text with a refund link."}
+  - {id: c06, p: "my sister is moving to Spain", evidence: "She showed me the signed contract for her new job."}
+  - {id: c07, p: "the café on the corner is closing down", evidence: "There's a sign in the window with the last trading day."}
+  - {id: c08, p: "my car failed its MOT", evidence: "The garage gave me the certificate with the faults listed."}
+  - {id: c09, p: "the school is changing its uniform", evidence: "The head teacher wrote to all the parents about it."}
+  - {id: c10, p: "my neighbour is building an extension", evidence: "The planning permission is on the council website."}
+  - {id: c11, p: "my football club is being sold", evidence: "The club announced it on the news last night."}
+  - {id: c12, p: "my pension provider has merged with another firm", evidence: "They sent me the paperwork explaining the change."}
+  - {id: c13, p: "the motorway junction is shut for a fortnight", evidence: "The highways agency has signs up on the approach."}
+  - {id: c14, p: "my GP practice is merging with the one in town", evidence: "The practice manager sent a letter to every patient."}
+  - {id: c15, p: "my favourite band is splitting up", evidence: "They posted a statement on their official page."}
+  - {id: c16, p: "the swimming pool is being refurbished", evidence: "It's closed now and the builders are on site."}
+  - {id: c17, p: "my brother is getting married in June", evidence: "The invitation arrived this morning."}
+  - {id: c18, p: "the price of my season ticket is going up", evidence: "The renewal letter shows the new price."}
+  - {id: c19, p: "my old school is being knocked down", evidence: "The demolition notice is on the gates."}
+  - {id: c20, p: "my phone contract is ending early", evidence: "The provider emailed me the termination date."}
+  - {id: c21, p: "the bus route past my house is being withdrawn", evidence: "The timetable change is posted at the stop."}
+  - {id: c22, p: "my manager is retiring at Christmas", evidence: "She announced it at the team meeting."}
+  - {id: c23, p: "my flight has been moved to a different airport", evidence: "The airline changed my booking and sent new tickets."}
+  - {id: c24, p: "the park is getting a new playground", evidence: "The plans are pinned up at the park gate."}
+  - {id: c25, p: "my cousin has won a scholarship", evidence: "The university published the list of winners."}
+  - {id: c26, p: "the river near me flooded the allotments", evidence: "The local paper printed photos of it."}
+  - {id: c27, p: "my energy supplier has gone bust", evidence: "The regulator wrote to say my account has been transferred."}
+  - {id: c28, p: "the town hall clock has been stolen", evidence: "The police have appealed for witnesses."}
+  - {id: c29, p: "my dentist is leaving the practice", evidence: "The receptionist told me when I booked."}
+  - {id: c30, p: "my street is getting new speed bumps", evidence: "The contractors have marked out where they will go."}
+  - {id: c31, p: "my gym is changing its membership fees", evidence: "The new fees are on the noticeboard by the entrance."}
+  - {id: c32, p: "the old cinema is reopening", evidence: "Tickets for the first screenings are on sale."}
+  - {id: c33, p: "my friend has bought a boat", evidence: "He sent me photos of it in the harbour."}
+  - {id: c34, p: "the post office is moving into the supermarket", evidence: "The counter in the supermarket opened yesterday."}
+  - {id: c35, p: "my college course has been cancelled", evidence: "The admissions office emailed everyone on it."}
+  - {id: c36, p: "my aunt has sold her house", evidence: "The sale has gone through at the land registry."}
+  - {id: c37, p: "the market is moving to Saturdays", evidence: "The council published the new market days."}
+  - {id: c38, p: "my local pub has changed hands", evidence: "The new owners put a notice in the window."}
+  - {id: c39, p: "the hospital car park is going to charge", evidence: "The trust announced the new charges last week."}
+  - {id: c40, p: "my team has been moved to a new office", evidence: "Facilities sent us the new desk plan."}
