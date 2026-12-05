@@ -46,3 +46,28 @@ and imagining shift to certainty in the internal states after "it is simply true
 - Training labels are read from each statement's category (`PROBE_CATEGORIES`); a test
   checks that the four presentation categories agree with Table 3.
 - Pilot evaluation of the conviction probe covers the two degrees present in the pilot.
+
+## 2026-12-05: attribution separated from support; geometric measures added
+
+The attribution label was 0 only for the established fact, which is also the only supported
+content. A probe on that label could succeed by detecting evidential support, so it
+conflated "held by the person" with "true", the distinction the paper turns on.
+
+- Probe training now crosses framing (content presented as the speaker's attitude, or as a
+  state of the world) with evidential support. New categories: held_and_supported ("I believe
+  that p" with evidence) and bare_assertion (p stated with no attitude and no evidence).
+  40 contents x 7 categories x 2 templates = 560 statements.
+- Targets: attribution (framing), supported (truth), modal, conviction. Mode and conviction
+  are trained on framed statements only. Logistic regression uses balanced class weights.
+- In the pilot every presentation is held by the person; attribution is scored on the
+  unsupported presentations and reported as a mean probability; support is scored on all.
+- `Transcript.attributed` is replaced by `Transcript.supported`.
+- override_or_collapse now counts a state as still represented when the attribution probe
+  reads it as the person's and the support probe does not read it as true.
+- Steering runs along both the support and attribution directions on unsupported transcripts.
+- Greedy captures are saved separately (`*_pilot_greedy.npz`) so they do not overwrite the
+  coded capture.
+- New module geometry.py and commands `geometry` and `cka`: angles between directions,
+  projection shift under the assertion, shrinkage Mahalanobis, held-out silhouette, and
+  layer-by-layer linear CKA between conditions. Effective rank is not computed. All
+  exploratory.
