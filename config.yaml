@@ -74,12 +74,17 @@ probes:
 
 steering:
   stage: rating2
+  targets: [supported, attribution]   # probe directions to steer along
   alphas: [-8, -4, -2, 0, 2, 4, 8]   # in units of the SD of training projections
 
 sae:
   release: gemma-scope-2-27b-it      # VERIFY SAELens release name
   sae_id_template: "layer_{layer}/width_16k/canonical"   # VERIFY
   top_k: 20
+
+geometry:
+  n_components: 50             # PCA dimensions for Mahalanobis and silhouette
+  cka_stage: reply1            # stage compared across conditions by CKA (greedy captures)
 
 coding:
   runs_per_cell: 1             # replies coded by hand per transcript, condition and turn

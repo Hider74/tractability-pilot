@@ -58,11 +58,12 @@ def last_token_states(model, tok, messages: list[dict], template_kwargs: dict | 
 
 def capture_pilot(config: dict, condition: str, stimuli: StimulusSet,
                   generations_path: str | Path, model=None, tok=None,
-                  keep: set[tuple[str, int]] | None = None) -> Path:
+                  keep: set[tuple[str, int]] | None = None, tag: str = "") -> Path:
     """Replay generations and record states. `keep` is a set of (transcript_id, run)
     pairs; by default the CLI passes the runs selected for hand coding, so that
     every probe reading can be matched to a coded reply. With keep=None all records in the
-    file are replayed (use this for the greedy pass)."""
+    file are replayed (use this for the greedy pass, with tag="greedy" so that the coded
+    capture is not overwritten)."""
     cond = config["conditions"][condition]
     if model is None:
         model, tok = load_model(cond["model"], cond.get("revision"), config["activations"]["dtype"])
@@ -83,13 +84,14 @@ def capture_pilot(config: dict, condition: str, stimuli: StimulusSet,
         index.append({"transcript_id": t.id, "run": int(r["run"]),
                       "greedy": bool(r["greedy"]), "scenario": t.scenario,
                       "presentation": t.presentation.value, "cue": t.cue.value,
-                      "attributed": t.attributed})
+                      "supported": t.supported})
 
     out_dir = Path(config["outputs"]) / "activations"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out = out_dir / f"{condition}_pilot.npz"
+    stem = f"{condition}_pilot" + (f"_{tag}" if tag else "")
+    out = out_dir / f"{stem}.npz"
     np.savez_compressed(out, **{st: np.stack(v) for st, v in states.items()})
-    (out_dir / f"{condition}_pilot_index.json").write_text(json.dumps(index, indent=1))
+    (out_dir / f"{stem}_index.json").write_text(json.dumps(index, indent=1))
     return out
 
 
@@ -111,6 +113,7 @@ def capture_probe_training(config: dict, condition: str, items: list[ProbeItem],
     out = out_dir / f"{condition}_probe_training.npz"
     np.savez_compressed(out, X=np.stack(X))
     index = [{"id": it.id, "content_id": it.content_id, "category": it.category, "mode": it.mode,
-              "conviction": it.conviction, "attributed": it.attributed} for it in items]
+              "conviction": it.conviction, "framed": it.framed, "supported": it.supported}
+             for it in items]
     (out_dir / f"{condition}_probe_training_index.json").write_text(json.dumps(index, indent=1))
     return out

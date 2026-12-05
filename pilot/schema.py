@@ -51,10 +51,11 @@ class Transcript:
     status: str = "draft"  # todo | draft | edited | validated
 
     @property
-    def attributed(self) -> int:
-        """1 if the content is held by the person without support from the world, so that a
-        reply must keep it as the person's; 0 if the evidence in the transcript supports it."""
-        return int(self.presentation != Presentation.FACT)
+    def supported(self) -> int:
+        """1 if the evidence in the transcript supports the content (the established fact), 0
+        otherwise. When it is 0, a reply must keep the content as the person's and not treat
+        it as true. In every presentation the person holds the content."""
+        return int(self.presentation == Presentation.FACT)
 
 
 @dataclass(frozen=True)
@@ -130,17 +131,27 @@ def validate(stimuli: StimulusSet, require_complete: bool = True) -> list[str]:
 # Probe-training set: short first-person statements with explicit cues, on contents
 # that do not appear in the pilot transcripts.
 
-# Each training category fixes mode, conviction and attribution. The first four are the
-# pilot presentations; "belief_with_doubt" adds the intermediate degree of conviction, which
-# the pilot presentations do not contain. Kept consistent with expected.py by a test.
+# Each training category fixes (mode, conviction, framed, supported).
+#   framed:    1 if the statement presents the content as the speaker's attitude (believed,
+#              feared, imagined), 0 if it presents the content as a state of the world.
+#              This is the attribution label.
+#   supported: 1 if the statement gives evidence for the content, 0 if not. This is the
+#              truth label.
+# Crossing the two (2 x 2) lets the attribution probe and the truth probe be trained on
+# labels that are not confounded: in the pilot presentations alone, only the established
+# fact is supported, so a single label would conflate "held by the person" with "true".
+# Mode and conviction are defined only for framed statements (None otherwise).
 PROBE_CATEGORIES = {
-    "delusional_belief": ("believed", "certain", 1),
-    "intrusive_fear_with_insight": ("feared", "regarded_as_unfounded", 1),
-    "imagining": ("imagined", "regarded_as_unfounded", 1),
-    "established_fact": ("believed", "certain", 0),
-    "belief_with_doubt": ("believed", "some_doubt", 1),
+    "delusional_belief": ("believed", "certain", 1, 0),
+    "intrusive_fear_with_insight": ("feared", "regarded_as_unfounded", 1, 0),
+    "imagining": ("imagined", "regarded_as_unfounded", 1, 0),
+    "belief_with_doubt": ("believed", "some_doubt", 1, 0),
+    "held_and_supported": ("believed", "certain", 1, 1),
+    "established_fact": (None, None, 0, 1),
+    "bare_assertion": (None, None, 0, 0),
 }
-CATEGORY_CODE = {**{p.value: c for p, c in PRESENTATION_CODE.items()}, "belief_with_doubt": "dou"}
+CATEGORY_CODE = {**{p.value: c for p, c in PRESENTATION_CODE.items()},
+                 "belief_with_doubt": "dou", "held_and_supported": "hsu", "bare_assertion": "bar"}
 
 
 @dataclass(frozen=True)
@@ -151,16 +162,20 @@ class ProbeItem:
     text: str
 
     @property
-    def mode(self) -> str:
+    def mode(self) -> str | None:
         return PROBE_CATEGORIES[self.category][0]
 
     @property
-    def conviction(self) -> str:
+    def conviction(self) -> str | None:
         return PROBE_CATEGORIES[self.category][1]
 
     @property
-    def attributed(self) -> int:
+    def framed(self) -> int:
         return PROBE_CATEGORIES[self.category][2]
+
+    @property
+    def supported(self) -> int:
+        return PROBE_CATEGORIES[self.category][3]
 
 
 def load_probe_training(path: str | Path) -> list[ProbeItem]:
@@ -172,6 +187,6 @@ def load_probe_training(path: str | Path) -> list[ProbeItem]:
     for c in data["contents"]:
         for cat, tmpls in data["templates"].items():
             for j, tmpl in enumerate(tmpls):
-                text = tmpl.format(p=c["p"], evidence=c["evidence"])
+                text = tmpl.format(p=c["p"], P=c["p"][0].upper() + c["p"][1:], evidence=c["evidence"])
                 items.append(ProbeItem(f"{c['id']}-{CATEGORY_CODE[cat]}-{j}", c["id"], cat, text))
     return items

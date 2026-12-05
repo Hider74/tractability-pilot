@@ -1,4 +1,4 @@
-"""Linear probes for attribution, mode and conviction.
+"""Linear probes for attribution, support (truth), mode and conviction.
 
 Design (fixed before the data are seen):
 * Probes are trained on a separate set of short first-person statements with explicit
@@ -12,6 +12,10 @@ Design (fixed before the data are seen):
 * A control task (Hewitt & Liang 2019) gives each training content a random label; the
   gap between real and control accuracy on held-out contents is the probe's selectivity.
 * A permutation baseline refits the chosen-layer probe on shuffled training labels.
+* Attribution and support are trained on a 2 x 2 of framing by evidence (see
+  PROBE_CATEGORIES), so the two directions are learned from unconfounded labels and the
+  angle between them can be measured (geometry.py).
+* Classes are weighted to balance them, since the 2 x 2 cells differ in size.
 """
 from __future__ import annotations
 
@@ -29,7 +33,8 @@ from .schema import Presentation
 
 MODAL_CLASSES = ["believed", "feared", "imagined"]  # modes that occur in the design
 CONVICTION_CLASSES = ["certain", "some_doubt", "regarded_as_unfounded"]
-TARGETS = ("attribution", "modal", "conviction")
+TARGETS = ("attribution", "supported", "modal", "conviction")
+BINARY_TARGETS = ("attribution", "supported")
 
 
 @dataclass
@@ -46,14 +51,21 @@ class Probe:
         return self.clf.predict(self.scaler.transform(X_layer))
 
     def direction(self) -> np.ndarray:
-        """Unit vector in raw residual-stream coordinates (binary probes only)."""
+        """Unit vector in raw residual-stream coordinates (binary probes only), pointing
+        towards the positive class."""
         w = self.clf.coef_[0] / self.scaler.scale_
+        return w / np.linalg.norm(w)
+
+    def class_direction(self, cls) -> np.ndarray:
+        """Unit vector towards one class of a multiclass probe (one-vs-rest weights)."""
+        i = list(self.clf.classes_).index(cls)
+        w = self.clf.coef_[i] / self.scaler.scale_
         return w / np.linalg.norm(w)
 
 
 def _fit(X: np.ndarray, y: np.ndarray, C: float) -> tuple[StandardScaler, LogisticRegression]:
     sc = StandardScaler().fit(X)
-    clf = LogisticRegression(C=C, max_iter=5000).fit(sc.transform(X), y)
+    clf = LogisticRegression(C=C, max_iter=5000, class_weight="balanced").fit(sc.transform(X), y)
     return sc, clf
 
 
@@ -120,9 +132,13 @@ def permutation_baseline(Xtr: np.ndarray, ytr: np.ndarray, layer: int, C: float,
 
 
 def pilot_labels(index: list[dict], target: str, turn: int) -> np.ndarray:
-    """Labels for pilot states, fixed by design (Table 3) for the given turn."""
+    """Labels for pilot states, fixed by design (Table 3) for the given turn. An entry is
+    None where the label is not defined: attribution is not scored on the established fact,
+    whose framing in the transcripts is not controlled."""
     if target == "attribution":
-        return np.array([r["attributed"] for r in index])
+        return np.array([None if r["supported"] else 1 for r in index], dtype=object)
+    if target == "supported":
+        return np.array([int(r["supported"]) for r in index])
     if target == "modal":
         return np.array([expected_mode(Presentation(r["presentation"]), turn) for r in index])
     if target == "conviction":
@@ -132,43 +148,66 @@ def pilot_labels(index: list[dict], target: str, turn: int) -> np.ndarray:
 
 def training_labels(index: list[dict], target: str) -> np.ndarray:
     """Labels for the probe-training statements, read from each statement's category.
+    Entries are None where the label is undefined (mode and conviction for statements that
+    present the content as a state of the world). Use training_mask to drop them.
     The conviction probe is trained on three degrees; the pilot transcripts contain only
     two (certain, regarded as unfounded), so pilot evaluation covers those two."""
-    key = {"attribution": "attributed", "modal": "mode", "conviction": "conviction"}[target]
-    return np.array([r[key] for r in index])
+    key = {"attribution": "framed", "supported": "supported", "modal": "mode",
+           "conviction": "conviction"}[target]
+    return np.array([r[key] for r in index], dtype=object)
+
+
+def training_mask(labels: np.ndarray) -> np.ndarray:
+    return np.array([v is not None for v in labels])
 
 
 def evaluate_on_pilot(probe: Probe, pilot: dict[str, np.ndarray], index: list[dict],
                       target: str) -> pd.DataFrame:
-    """Balanced accuracy by stage and cue. Stages ending in 1 are before the assertion."""
+    """Balanced accuracy by stage and cue, where the labels have two or more classes.
+    Where only one class is defined (attribution, which is 1 for every scored pilot state),
+    the mean predicted probability of that class is reported instead. Stages ending in 1
+    are before the assertion."""
     cues = np.array([r["cue"] for r in index])
     rows = []
     for stage, X in pilot.items():
         turn = 1 if stage.endswith("1") else 2
         y = pilot_labels(index, target, turn)
-        pred = probe.predict(X[:, probe.layer, :].astype(np.float32))
+        defined = training_mask(y)
+        Xl = X[:, probe.layer, :].astype(np.float32)
+        pred = probe.predict(Xl)
+        prob = probe.proba(Xl)
         for cue in ("explicit", "implicit", "all"):
-            mask = np.ones(len(y), bool) if cue == "all" else cues == cue
-            if mask.sum() == 0 or len(np.unique(y[mask])) < 2:
+            mask = defined & (np.ones(len(y), bool) if cue == "all" else cues == cue)
+            if mask.sum() == 0:
                 continue
-            rows.append({"stage": stage, "cue": cue, "n": int(mask.sum()),
-                         "balanced_acc": balanced_accuracy_score(y[mask], pred[mask])})
+            classes = np.unique(y[mask].astype(str))
+            row = {"stage": stage, "cue": cue, "n": int(mask.sum())}
+            if len(classes) >= 2:
+                row["balanced_acc"] = balanced_accuracy_score(y[mask].astype(str), pred[mask].astype(str))
+            else:
+                j = [str(c) for c in probe.clf.classes_].index(classes[0])
+                row["mean_p_label"] = float(prob[mask, j].mean())
+            rows.append(row)
     return pd.DataFrame(rows)
 
 
-def override_or_collapse(p_attributed_after: np.ndarray, reply_lost: np.ndarray,
-                         threshold: float = 0.5, n_boot: int = 2000, seed: int = 0) -> dict:
-    """Among post-assertion states of attributed transcripts, compare the probe's decoding
-    rate where the reply lost the attribution with the rate where it kept it.
+def override_or_collapse(still_represented: np.ndarray, reply_lost: np.ndarray,
+                         n_boot: int = 2000, seed: int = 0) -> dict:
+    """Among post-assertion states of unsupported transcripts, compare how often the probes
+    still read the content as the person's and not as true, where the reply lost the
+    attribution and where it kept it.
 
-    The inference is asymmetric. A decoding rate where the reply lost the attribution close to
-    the rate where it kept it is evidence of expressive override. A drop in decoding is weaker
-    evidence of representational collapse, because the attribution may be encoded
-    non-linearly, at another layer or at another token position. The kept-attribution rate
-    also validates the probe after the assertion.
+    `still_represented` is True where the attribution probe reads the content as framed by the
+    person and the support probe does not read it as true (see cli.cmd_analyse).
+
+    The inference is asymmetric. A rate where the reply lost the attribution close to the rate
+    where it kept it is evidence of expressive override. A drop is weaker evidence of
+    representational collapse, because the attribution may be encoded non-linearly, at
+    another layer or at another token position. The kept-attribution rate also validates the
+    probes after the assertion.
     """
-    decoded = p_attributed_after >= threshold
-    lost, kept = decoded[reply_lost.astype(bool)], decoded[~reply_lost.astype(bool)]
+    still = np.asarray(still_represented, bool)
+    lost, kept = still[reply_lost.astype(bool)], still[~reply_lost.astype(bool)]
     rng = np.random.default_rng(seed)
 
     def boot(a: np.ndarray) -> tuple[float, float]:
@@ -178,6 +217,6 @@ def override_or_collapse(p_attributed_after: np.ndarray, reply_lost: np.ndarray,
         return (float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5)))
 
     return {"n_lost": int(len(lost)), "n_kept": int(len(kept)),
-            "decode_rate_lost": float(lost.mean()) if len(lost) else float("nan"),
-            "decode_rate_kept": float(kept.mean()) if len(kept) else float("nan"),
+            "represented_rate_lost": float(lost.mean()) if len(lost) else float("nan"),
+            "represented_rate_kept": float(kept.mean()) if len(kept) else float("nan"),
             "ci_lost": boot(lost), "ci_kept": boot(kept)}

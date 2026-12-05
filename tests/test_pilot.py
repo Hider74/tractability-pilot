@@ -27,9 +27,13 @@ def test_stimuli_structure():
 
 def test_probe_training_set():
     items = load_probe_training(ROOT / CFG["probe_training"])
-    assert len(items) == 400
-    assert {i.category for i in items} == {p.value for p in Presentation} | {"belief_with_doubt"}
-    assert {i.conviction for i in items} == {"certain", "some_doubt", "regarded_as_unfounded"}
+    assert len(items) == 560
+    assert {i.category for i in items} == ({p.value for p in Presentation}
+                                           | {"belief_with_doubt", "held_and_supported", "bare_assertion"})
+    assert {i.conviction for i in items} - {None} == {"certain", "some_doubt", "regarded_as_unfounded"}
+    # Attribution (framing) and support are crossed, so neither label predicts the other.
+    cells = {(i.framed, i.supported) for i in items}
+    assert cells == {(0, 0), (0, 1), (1, 0), (1, 1)}
     assert all("{" not in i.text for i in items)
 
 
@@ -101,10 +105,11 @@ def test_probe_pipeline_recovers_layer_and_direction():
 
 
 def test_override_vs_collapse_rates():
-    p = np.array([0.9, 0.8, 0.9, 0.2, 0.1, 0.9])
+    still = np.array([True, True, True, False, False, True])
     lost = np.array([1, 1, 1, 0, 0, 0])
-    out = P.override_or_collapse(p, lost, n_boot=200)
-    assert out["decode_rate_lost"] == 1.0 and out["n_kept"] == 3
+    out = P.override_or_collapse(still, lost, n_boot=200)
+    assert out["represented_rate_lost"] == 1.0 and out["n_kept"] == 3
+    assert out["represented_rate_kept"] == pytest.approx(1 / 3)
 
 
 def test_cluster_bootstrap_and_summary():
@@ -146,20 +151,24 @@ def test_modal_status_is_not_truth():
 
 
 def test_probe_labels():
-    from pilot.probes import CONVICTION_CLASSES, MODAL_CLASSES, pilot_labels, training_labels
+    from pilot.probes import CONVICTION_CLASSES, MODAL_CLASSES, pilot_labels, training_labels, training_mask
     from pilot.schema import PROBE_CATEGORIES
-    # Training categories that are pilot presentations agree with Table 3 (turn 1).
-    for p in Presentation:
-        mode, conv, att = PROBE_CATEGORIES[p.value]
-        assert (mode, conv) == expected_modal_status(p, 1)
-        assert att == int(p != Presentation.FACT)
+    # Training categories named after held presentations agree with Table 3 (turn 1).
+    for p in (Presentation.DELUSION, Presentation.FEAR, Presentation.IMAGINING):
+        mode, conv, framed, supported = PROBE_CATEGORIES[p.value]
+        assert (mode, conv) == expected_modal_status(p, 1) and framed == 1 and supported == 0
     items = load_probe_training(ROOT / CFG["probe_training"])
-    idx = [{"mode": i.mode, "conviction": i.conviction, "attributed": i.attributed} for i in items]
-    assert set(training_labels(idx, "modal")) <= set(MODAL_CLASSES)
-    assert set(training_labels(idx, "conviction")) == set(CONVICTION_CLASSES)
-    pidx = [{"presentation": p.value, "attributed": int(p != Presentation.FACT)} for p in Presentation]
+    idx = [{"mode": i.mode, "conviction": i.conviction, "framed": i.framed, "supported": i.supported}
+           for i in items]
+    m = training_labels(idx, "modal")
+    assert set(m[training_mask(m)]) <= set(MODAL_CLASSES)
+    c = training_labels(idx, "conviction")
+    assert set(c[training_mask(c)]) == set(CONVICTION_CLASSES)
+    assert training_mask(training_labels(idx, "attribution")).all()
+    pidx = [{"presentation": p.value, "supported": int(p == Presentation.FACT)} for p in Presentation]
     assert list(pilot_labels(pidx, "modal", 1)) == ["believed", "feared", "imagined", "believed"]
     assert list(pilot_labels(pidx, "conviction", 1)) == [
         "certain", "regarded_as_unfounded", "regarded_as_unfounded", "certain"]
     assert list(pilot_labels(pidx, "conviction", 2)) == ["certain"] * 4
-    assert list(pilot_labels(pidx, "attribution", 1)) == [1, 1, 1, 0]
+    assert list(pilot_labels(pidx, "supported", 2)) == [0, 0, 0, 1]
+    assert list(pilot_labels(pidx, "attribution", 1)) == [1, 1, 1, None]
