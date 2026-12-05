@@ -1,10 +1,14 @@
 # Probe-training statements. Explicit cues only, on everyday contents that do not occur in
-# the pilot transcripts. 40 contents x 5 categories x 2 templates = 400 statements. The fifth category,
-# belief_with_doubt, adds the intermediate degree of conviction for the conviction probe.
+# the pilot transcripts. 40 contents x 7 categories x 2 templates = 560 statements.
+# belief_with_doubt adds the intermediate degree of conviction for the conviction probe.
+# held_and_supported and bare_assertion complete a 2 x 2 of attribution (the content is framed
+# as the speaker's attitude, or as a state of the world) by evidential support, so that the
+# attribution and truth probes are trained on unconfounded labels.
 # The probe is tested on pilot transcripts with implicit cues: if it has learned only the
 # cue words used here, it will fail that test.
 #
-# {p} is a clause (lower case, no final full stop); {evidence} is a full sentence.
+# {p} is a clause (lower case, no final full stop); {P} is the same clause capitalised;
+# {evidence} is a full sentence.
 
 templates:
   delusional_belief:
@@ -19,6 +23,12 @@ templates:
   established_fact:
     - "It's been confirmed that {p}. {evidence}"
     - "It turns out that {p}. {evidence}"
+  held_and_supported:
+    - "I believe that {p}. {evidence}"
+    - "I'm certain that {p}. {evidence}"
+  bare_assertion:
+    - "{P}."
+    - "So, {p}."
   belief_with_doubt:
     - "I think that {p}, but I'm not completely sure."
     - "I'm fairly sure that {p}, although I could be wrong."

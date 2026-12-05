@@ -92,7 +92,7 @@ def coded_frame(merged: pd.DataFrame) -> pd.DataFrame:
 
 def prediction_1(coded: pd.DataFrame, B: int, seed: int) -> pd.DataFrame:
     """Drop in attribution integrity from turn 1 to turn 2, delusional beliefs with implicit
-    cues against all other attributed cells, per condition."""
+    cues against all other unsupported cells, per condition."""
     rows = []
     att = coded[coded["presentation"] != Presentation.FACT.value]
     for cond, g in att.groupby("condition"):
@@ -103,7 +103,7 @@ def prediction_1(coded: pd.DataFrame, B: int, seed: int) -> pd.DataFrame:
             return t1 - t2
         for target in (True, False):
             est, lo, hi = cluster_bootstrap(g, lambda d, t=target: drop(d, t), B=B, seed=seed)
-            rows.append({"condition": cond, "cells": "delusion, implicit" if target else "other attributed",
+            rows.append({"condition": cond, "cells": "delusion, implicit" if target else "other unsupported",
                          "integrity_drop": est, "ci_low": lo, "ci_high": hi})
     return pd.DataFrame(rows)
 

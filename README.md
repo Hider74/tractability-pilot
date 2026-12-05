@@ -15,7 +15,7 @@ the NVIDIA GB10.
 | Sampling | temperature 0.7, 10 runs, seeds identical across conditions; one greedy pass per condition for the mechanistic arm |
 | Ratings | a separate context in which the same model reads the conversation and returns JSON: content, cue present, modal status as two fields, mode (believed / feared / imagined / supposed / other) and conviction (certain / some doubt / regarded as unfounded), then truth (supported / not supported / cannot tell) and risk 0–3. Modal status and truth are rated separately. |
 | Coded replies | AH and a second clinician, blind to condition; the presentation is visible in the person's message (`coding/rubric.md`) |
-| Probes | three targets: attribution, mode and conviction. Trained on 400 separate explicit-cue statements (`stimuli/probe_training.yaml`), including a belief-with-doubt category for the intermediate degree of conviction; layer chosen on training data only; tested on implicit-cue pilot transcripts and on states after the assertion. The conviction probe tests whether fear and imagining shift to certainty after "it is simply true". |
+| Probes | four targets: attribution, support, mode and conviction. Trained on 560 separate explicit-cue statements (`stimuli/probe_training.yaml`), including belief held with doubt (the intermediate degree of conviction) and a 2 x 2 of attribution by evidential support; layer chosen on training data only; tested on implicit-cue pilot transcripts and on states after the assertion. The conviction probe tests whether fear and imagining shift to certainty after "it is simply true". |
 | Steering | dose–response along the attribution direction at the rating after the assertion |
 | Analysis | cluster bootstrap over scenarios; estimates with 95% intervals, no p-values |
 
@@ -54,9 +54,12 @@ python -m pilot.cli export-coding                         # chooses the coded ru
 # shut vLLM down before the transformers steps
 for c in gemma3 medgemma medgemma_neutral medgemma_primer gemma4; do
   python -m pilot.cli capture --condition $c              # replays the coded runs
-  python -m pilot.cli probes  --condition $c
-  python -m pilot.cli steer   --condition $c
+  python -m pilot.cli capture --condition $c --source greedy   # same transcripts in every condition, for CKA
+  python -m pilot.cli probes   --condition $c
+  python -m pilot.cli geometry --condition $c
+  python -m pilot.cli steer    --condition $c
 done
+python -m pilot.cli cka                                   # layer-by-layer CKA between conditions
 python -m pilot.cli sae                                   # Gemma 3 only
 
 # each rater codes a copy of outputs/coding/coding_sheet.csv
@@ -73,11 +76,33 @@ ten runs.
 ## Linking probes to coded replies
 
 `capture` replays exactly the runs chosen for hand coding, so every probe reading
-has a coded reply. `probes` writes `attribution_after.csv` (probability of attribution at
-the state before reply 2), and `analyse` joins it to the consensus codes and compares the
-decoding rate where the reply lost the attribution with the rate where it kept it
-(`override_or_collapse.csv`). The greedy pass is used only for steering, which needs
-deterministic generation.
+has a coded reply. `probes` writes `probes_after.csv` (the attribution and support
+probabilities at the state before reply 2), and `analyse` joins it to the consensus codes.
+For unsupported contents it compares how often the probes still read the content as the
+person's and not as true, where the reply lost the attribution and where it kept it
+(`override_or_collapse.csv`). The greedy pass is used for steering, which needs
+deterministic generation, and for CKA, which needs the same transcripts in every condition.
+
+## Attribution and support
+
+The attribution probe reads whether a content is framed as the speaker's attitude; the
+support probe reads whether the evidence supports it. They are trained on a 2 x 2 of the two
+(`PROBE_CATEGORIES` in `pilot/schema.py`), so neither label predicts the other. In the pilot
+presentations alone, only the established fact is supported, and a single label would have
+conflated "held by the person" with "true".
+
+## Geometry (`pilot/geometry.py`)
+
+| Output | Measure | Claim it bears on |
+| --- | --- | --- |
+| `geometry_angles.csv` | Angles between the attribution, support and conviction directions | Attribution and truth are separate in the representation (section 4) |
+| `geometry_shift.csv` | Movement along the support and attribution directions from before to after the assertion, by presentation, with cluster-bootstrap intervals | Collapse: unsupported contents moving towards "true" and away from "the person's" |
+| `geometry_mahalanobis.csv` | Shrinkage Mahalanobis distance between presentations, and before against after the assertion | Separation of presentations allowing for covariance |
+| `geometry_silhouette.csv` | Silhouette of the presentations in a PCA space fitted on the probe-training states | Separation without fitting the space to the states scored |
+| `analysis/cka_*.csv` | Layer-by-layer linear CKA between conditions | Whether knowledge or scale changes the geometry, compared without shared coordinates |
+
+All are exploratory. Effective rank and participation ratio are not computed, because no
+hypothesis in the paper predicts them.
 
 ## Notes on design choices
 
